@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{forgebg}{HTML}{111827}
+\definecolor{forgecyan}{HTML}{06B6D4}
+\definecolor{forgeamber}{HTML}{F59E0B}
+\definecolor{mutedgray}{HTML}{4B5563}
+\definecolor{codebg}{HTML}{F3F4F6}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{ArchForge} --- Dise\~no Conceptual}
+\rhead{Sistemas Operativos}
+\cfoot{\thepage}
+
+\titleformat{\section}{\Large\bfseries\color{forgebg}}{\thesection.}{0.6em}{}[\color{forgecyan}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{forgebg}}{\thesubsection}{0.6em}{}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{mutedgray!40},
+    keywordstyle=\color{forgebg}\bfseries,
+    commentstyle=\color{mutedgray}\itshape,
+    stringstyle=\color{forgeamber!80!black}
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=forgebg,
+    urlcolor=forgecyan
+}
+
+\title{
+    {\color{forgecyan}\rule{\linewidth}{1.5pt}}\\[0.4cm]
+    {\Huge\bfseries\color{forgebg} ArchForge}\\[0.2cm]
+    {\Large Documento de Dise\~no Conceptual e Identidad de la Distribuci\'on}\\[0.2cm]
+    {\large Distribuci\'on Linux No Independiente Basada en Arch Linux}\\[0.2cm]
+    {\color{forgeamber}\rule{\linewidth}{0.8pt}}
+}
+\author{Boris Bolivar Chambi \\ \small Asignatura: Sistemas Operativos --- Docente: Ing. Efrain Colque Calizaya}
+\date{Noviembre de 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Este documento define la identidad, arquitectura conceptual y lineamientos t\'ecnicos de \textbf{ArchForge}, una distribuci\'on Linux no independiente construida sobre \textbf{Arch Linux} y orientada a entornos de desarrollo web y producci\'on. Se detallan los seis ejes rectores exigidos para la fase de dise\~no, junto con el logotipo vectorial en formato SVG, su representaci\'on en arte ASCII y la planificaci\'on base para las versiones con \textbf{Hyprland} (Wayland) e \textbf{i3} (X11).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introducci\'on}
+\textbf{ArchForge} nace con el prop\'osito de eliminar la fricci\'on inicial al levantar un entorno de desarrollo web y administraci\'on de sistemas sobre \textbf{Arch Linux}. En lugar de partir de cero cada vez o depender de un entorno de escritorio pesado, el sistema integra desde su concepci\'on un stack web con \textbf{Apache}, \textbf{PHP 8.x}, bases de datos relacionales duales (\textbf{MariaDB/MySQL} y \textbf{PostgreSQL}), herramientas de terminal (\textbf{TUI}), automatizaci\'on mediante scripts modulares y un blog dual en \textbf{Hugo}.
+
+\section{Ejes Rectores de Identidad}
+
+\subsection{P\'ublico Objetivo}
+\textbf{ArchForge} est\'a dirigido a \textbf{desarrolladores web backend y full-stack}---con especial \'enfasis en quienes trabajan con \textbf{PHP}, arquitecturas web cl\'asicas o servicios con \textbf{Apache}, y bases de datos \textbf{MariaDB/MySQL} y \textbf{PostgreSQL}}---que operan sobre m\'aquinas virtuales o estaciones locales y prefieren flujos de trabajo basados en \textit{tiling window managers}, terminal y automatizaci\'on reproducible frente a entornos de escritorio gr\'aficos tradicionales.
+
+\subsection{Valor Diferencial}
+El valor diferencial de \textbf{ArchForge} reside en su \textbf{doble entrega sincronizada (Wayland y X11) con stack web y blog local preintegrados y reproducibles mediante scripts}:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Stack web listo sin configuraci\'on repetitiva:} Apache, PHP 8.x con extensiones requeridas, phpMyAdmin, MariaDB y PostgreSQL activos, adem\'as de Node.js, Composer, Docker/Podman, Git, OpenSSH y FTP.
+    \item \textbf{Doble versi\'on coherente:} una ISO con \textbf{Hyprland} (Wayland) y otra con \textbf{i3} (X11) que comparten el mismo stack, blog local en \texttt{http://localhost/blog} y capacidades de instalaci\'on con Calamares.
+    \item \textbf{Reproducibilidad auditada:} scripts \texttt{dev-setup.sh} por grupos y \texttt{build.sh} para reconstruir las im\'agenes desde cero en entornos virtualizados.
+\end{itemize}
+
+\subsection{Filosof\'ia del Sistema}
+La operaci\'on de \textbf{ArchForge} se rige por tres principios:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Reproducibilidad por encima de la improvisaci\'on:} cada paquete, servicio y ajuste debe poder replicarse de forma determinista mediante scripts y configuraciones versionadas.
+    \item \textbf{Minimalismo funcional:} evitar entornos de escritorio completos (GNOME, KDE, XFCE) y servicios innecesarios, priorizando velocidad, claridad y control.
+    \item \textbf{Continuidad entre modo Live e instalaci\'on:} el entorno probado en memoria debe comportarse de manera coherente tras instalarse en disco y reiniciarse.
+\end{enumerate}
+
+\subsection{Identidad Visual (Marca)}
+La marca \textbf{ArchForge} combina la solidez de la forja t\'ecnica con la agilidad de una estaci\'on de trabajo moderna. Su paleta principal utiliza pizarra oscura (\texttt{\#111827}), cian el\'ectrico (\texttt{\#06B6D4}) y \'ambar de forja (\texttt{\#F59E0B}).
+
+\subsubsection{Logotipo Vectorial (SVG)}
+A continuaci\'on se presenta la definici\'on del logotipo en formato SVG (\texttt{archforge-logo.svg}):
+
+\begin{lstlisting}[language=XML,caption={Logotipo vectorial de ArchForge en formato SVG}]
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="32" fill="#111827"/>
+  <!-- Arco estilizado inspirado en Arch Linux -->
+  <path d="M128 28 C92 92, 68 144, 42 204 C68 188, 96 180, 128 180
+           C160 180, 188 188, 214 204 C188 144, 164 92, 128 28 Z"
+        fill="#06B6D4" fill-opacity="0.9"/>
+  <!-- Yunque / forja central -->
+  <path d="M68 166 H188 L174 184 H152 V202 H104 V184 H82 Z"
+        fill="#F59E0B"/>
+  <rect x="86" y="204" width="84" height="12" rx="3" fill="#E5E7EB"/>
+</svg>
+\end{lstlisting}
+
+\subsubsection{Representaci\'on en Arte ASCII}
+El siguiente arte ASCII identifica a \textbf{ArchForge} en terminal y scripts de bienvenida:
+
+\begin{lstlisting}[caption={Arte ASCII de ArchForge}]
+        /\
+       /  \        _             _     ___
+      / /\ \      | |           | |   |  _|
+     / /  \ \   _| | __  _   | |_ | |_ _  _ _ _ _  _
+    / /_\ \ / _` |/ _ \| | | | ' \|  / _ \| '_/ _` |/ _ \
+   / /__\ \ (| | () | || | | | | || () | | | (| |  _/
+  //        \\_,|\_/ \_,|| ||| \_/||  \_, |\__|
+                                                       __/ |
+        [ Wayland: Hyprland | X11: i3 | Web: Apache ]  |_/
+\end{lstlisting}
+
+\subsection{Interfaz Gr\'afica}
+\textbf{ArchForge} no emplea entornos de escritorio completos. En su lugar, entrega dos variantes de \textit{Window Manager} (ricing funcional y ergon\'omico):
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Versi\'on A (Wayland --- Hyprland):} compositor din\'amico moderno con soporte nativo para pantallas actuales, transiciones limpias, atajos de teclado eficientes y barra/lanzador ligeros.
+    \item \textbf{Versi\'on B (X11 --- i3):} gestor de ventanas en mosaico (\textit{tiling}) cl\'asico, altamente estable en entornos virtualizados (VirtualBox, VMware, QEMU/KVM) y de bajo consumo.
+\end{itemize}
+
+\subsection{Selecci\'on de la Base}
+Se selecciona \textbf{Arch Linux} como distribuci\'on base por las siguientes razones t\'ecnicas:
+\begin{itemize}[leftmargin=*]
+    \item Acceso a versiones actualizadas de \textbf{Apache}, \textbf{PHP 8.x}, \textbf{MariaDB}, \textbf{PostgreSQL}, \textbf{Docker/Podman} y herramientas de terminal (\textit{Neovim}, \textit{LazyGit}, \textit{Btop}, \textit{Yazi}, \textit{Lazydocker}).
+    \item Facilidad para construir im\'agenes personalizadas mediante \texttt{archiso} y automatizar instalaciones con \texttt{pacman --needed}.
+    \item Documentaci\'on t\'ecnica exhaustiva que facilita la depuraci\'on y reproducibilidad en el plazo de cuatro semanas.
+\end{itemize}
+
+\section{Resumen de Arquitectura Planificada}
+La Tabla~\ref{tab:resumen} sintetiza los componentes clave de \textbf{ArchForge} alineados con los requerimientos del proyecto.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Aspecto} & \textbf{Definici\'on en ArchForge} \\
+\midrule
+Base del sistema & Arch Linux (\texttt{archiso}) \\
+Window Managers & Hyprland (Wayland) e i3 (X11) \\
+Servidor web y PHP & Apache + PHP 8.x (\texttt{mysql, pgsql, curl, gd, mbstring, xml}) \\
+Bases de datos y admin & MariaDB/MySQL + PostgreSQL + phpMyAdmin (\texttt{/phpmyadmin}) \\
+Automatizaci\'on & \texttt{dev-setup.sh} (por grupos y WM) y \texttt{build.sh} \\
+Instalador & Calamares (modo Live a disco con persistencia) \\
+Blog dual (Hugo) & Local en \texttt{http://localhost/blog} y p\'ublico en dominio \texttt{.io} \\
+\bottomrule
+\end{tabular}
+\caption{Resumen general de componentes de ArchForge.}
+\label{tab:resumen}
+\end{table}
+
+\end{document}
