@@ -14,3 +14,4 @@ work/
 # Salida compilada de Hugo (se genera al construir)
 blog-hugo/public/
 blog-hugo/resources/
+blog-hugo/.hugo_build.lock
