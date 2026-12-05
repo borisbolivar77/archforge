@@ -128,11 +128,7 @@ setup_web() {
 setup_editors() {
     echo "=== Instalando Grupo: EDITORS, TUI e IA ==="
     if [ "$PKG_MANAGER" = "pacman" ]; then
-        install_pkgs vim neovim code lazygit lazydocker btop yazi curl unzip
-        if ! command -v opencode &>/dev/null; then
-            echo "[INFO] Instalando OpenCode CLI..."
-            curl -fsSL https://opencode.ai/install | bash || echo "[AVISO] OpenCode no se instaló."
-        fi
+        install_pkgs vim neovim code lazygit lazydocker btop yazi opencode curl unzip
     else
         install_pkgs vim neovim btop curl unzip
     fi
@@ -175,7 +171,7 @@ setup_wm() {
                 install_pkgs hyprland waybar wofi kitty swaybg wl-clipboard \
                     xdg-desktop-portal-hyprland polkit-gnome ttf-jetbrains-mono-nerd
             fi
-            copy_dotfile dotfiles/hyprland/hyprland.conf "$HOME/.config/hypr/hyprland.conf"
+            copy_dotfile dotfiles/hyprland/hyprland.lua "$HOME/.config/hypr/hyprland.lua"
             ;;
         i3)
             if [ "$PKG_MANAGER" = "pacman" ]; then
