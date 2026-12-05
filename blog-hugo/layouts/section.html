@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{ range .Site.RegularPages }}
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Date.Format "2006-01-02" }}</p>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,7 @@
+baseURL = "http://localhost/blog/"
+title = "ArchForge"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  author = "Boris Bolivar"
+  description = "Bitácora de construcción de ArchForge"

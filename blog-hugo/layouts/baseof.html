@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <style>
+    body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; background: #111; color: #eee; font-family: sans-serif; line-height: 1.6; }
+    a { color: #ff8c32; }
+    header { border-bottom: 2px solid #ff8c32; margin-bottom: 1.5rem; }
+    pre { background: #222; padding: .8rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></h1>
+    <p>{{ .Site.Params.description }}</p>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer><small>{{ .Site.Params.author }}</small></footer>
+</body>
+</html>
