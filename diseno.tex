@@ -52,7 +52,7 @@
     {\color{forgeamber}\rule{\linewidth}{0.8pt}}
 }
 \author{Boris Bolivar Chambi \\ \small Asignatura: Sistemas Operativos --- Docente: Ing. Efrain Colque Calizaya}
-\date{Noviembre de 2026}
+\date{Diciembre de 2026}
 
 \begin{document}
 
@@ -72,13 +72,13 @@ Este documento define la identidad, arquitectura conceptual y lineamientos t\'ec
 \section{Ejes Rectores de Identidad}
 
 \subsection{P\'ublico Objetivo}
-\textbf{ArchForge} est\'a dirigido a \textbf{desarrolladores web backend y full-stack}---con especial \'enfasis en quienes trabajan con \textbf{PHP}, arquitecturas web cl\'asicas o servicios con \textbf{Apache}, y bases de datos \textbf{MariaDB/MySQL} y \textbf{PostgreSQL}}---que operan sobre m\'aquinas virtuales o estaciones locales y prefieren flujos de trabajo basados en \textit{tiling window managers}, terminal y automatizaci\'on reproducible frente a entornos de escritorio gr\'aficos tradicionales.
+\textbf{ArchForge} est\'a dirigido a \textbf{desarrolladores web backend y full-stack}---con especial \'enfasis en quienes trabajan con \textbf{PHP}, arquitecturas web cl\'asicas o servicios con \textbf{Apache}, y bases de datos \textbf{MariaDB/MySQL} y \textbf{PostgreSQL}---que operan sobre m\'aquinas virtuales o estaciones locales y prefieren flujos de trabajo basados en \textit{tiling window managers}, terminal y automatizaci\'on reproducible frente a entornos de escritorio gr\'aficos tradicionales.
 
 \subsection{Valor Diferencial}
 El valor diferencial de \textbf{ArchForge} reside en su \textbf{doble entrega sincronizada (Wayland y X11) con stack web y blog local preintegrados y reproducibles mediante scripts}:
 \begin{itemize}[leftmargin=*]
     \item \textbf{Stack web listo sin configuraci\'on repetitiva:} Apache, PHP 8.x con extensiones requeridas, phpMyAdmin, MariaDB y PostgreSQL activos, adem\'as de Node.js, Composer, Docker/Podman, Git, OpenSSH y FTP.
-    \item \textbf{Doble versi\'on coherente:} una ISO con \textbf{Hyprland} (Wayland) y otra con \textbf{i3} (X11) que comparten el mismo stack, blog local en \texttt{http://localhost/blog} y capacidades de instalaci\'on con Calamares.
+    \item \textbf{Doble versi\'on coherente:} una ISO con \textbf{Hyprland} (Wayland) y otra con \textbf{i3} (X11) que comparten el mismo stack, blog local en \texttt{http://localhost/blog} y capacidades de instalaci\'on mediante el instalador propio \texttt{archforge-install.sh}.
     \item \textbf{Reproducibilidad auditada:} scripts \texttt{dev-setup.sh} por grupos y \texttt{build.sh} para reconstruir las im\'agenes desde cero en entornos virtualizados.
 \end{itemize}
 
@@ -97,16 +97,14 @@ La marca \textbf{ArchForge} combina la solidez de la forja t\'ecnica con la agil
 A continuaci\'on se presenta la definici\'on del logotipo en formato SVG (\texttt{archforge-logo.svg}):
 
 \begin{lstlisting}[language=XML,caption={Logotipo vectorial de ArchForge en formato SVG}]
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <rect width="256" height="256" rx="32" fill="#111827"/>
-  <!-- Arco estilizado inspirado en Arch Linux -->
-  <path d="M128 28 C92 92, 68 144, 42 204 C68 188, 96 180, 128 180
-           C160 180, 188 188, 214 204 C188 144, 164 92, 128 28 Z"
-        fill="#06B6D4" fill-opacity="0.9"/>
-  <!-- Yunque / forja central -->
-  <path d="M68 166 H188 L174 184 H152 V202 H104 V184 H82 Z"
-        fill="#F59E0B"/>
-  <rect x="86" y="204" width="84" height="12" rx="3" fill="#E5E7EB"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ArchForge">
+  <rect width="256" height="256" rx="40" fill="#111827"/>
+  <!-- Arco: letra A estilizada -->
+  <path d="M128 30 L208 150 H176 L128 78 L80 150 H48 Z" fill="#06B6D4"/>
+  <!-- Yunque -->
+  <path d="M60 176 H196 C196 190 186 196 172 196 H152 V212 H168 V224 H88 V212 H104 V196 H84 C70 196 60 190 60 176 Z" fill="#F59E0B"/>
+  <!-- Chispas -->
+  <path d="M218 132 L234 116 M222 152 L240 148 M200 118 L206 98" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" fill="none"/>
 </svg>
 \end{lstlisting}
 
@@ -114,15 +112,14 @@ A continuaci\'on se presenta la definici\'on del logotipo en formato SVG (\textt
 El siguiente arte ASCII identifica a \textbf{ArchForge} en terminal y scripts de bienvenida:
 
 \begin{lstlisting}[caption={Arte ASCII de ArchForge}]
-        /\
-       /  \        _             _     ___
-      / /\ \      | |           | |   |  _|
-     / /  \ \   _| | __  _   | |_ | |_ _  _ _ _ _  _
-    / /_\ \ / _` |/ _ \| | | | ' \|  / _ \| '_/ _` |/ _ \
-   / /__\ \ (| | () | || | | | | || () | | | (| |  _/
-  //        \\_,|\_/ \_,|| ||| \_/||  \_, |\__|
-                                                       __/ |
-        [ Wayland: Hyprland | X11: i3 | Web: Apache ]  |_/
+          /\
+         /  \
+        / /\ \
+       / /  \ \
+      /_/    \_\
+     [==========]
+      \________/
+     A R C H F O R G E
 \end{lstlisting}
 
 \subsection{Interfaz Gr\'afica}
@@ -154,12 +151,15 @@ Window Managers & Hyprland (Wayland) e i3 (X11) \\
 Servidor web y PHP & Apache + PHP 8.x (\texttt{mysql, pgsql, curl, gd, mbstring, xml}) \\
 Bases de datos y admin & MariaDB/MySQL + PostgreSQL + phpMyAdmin (\texttt{/phpmyadmin}) \\
 Automatizaci\'on & \texttt{dev-setup.sh} (por grupos y WM) y \texttt{build.sh} \\
-Instalador & Calamares (modo Live a disco con persistencia) \\
+Instalador & \texttt{archforge-install.sh} (semigr\'afico, de Live a disco, con persistencia) \\
 Blog dual (Hugo) & Local en \texttt{http://localhost/blog} y p\'ublico en dominio \texttt{.io} \\
 \bottomrule
 \end{tabular}
 \caption{Resumen general de componentes de ArchForge.}
 \label{tab:resumen}
 \end{table}
+\subsection*{Decisi\'on sobre el instalador}
+Calamares no forma parte de los repositorios oficiales de Arch Linux y debe compilarse desde AUR, lo que compromete la reproducibilidad dentro del plazo disponible. Como la tabla de herramientas del proyecto admite \textit{Calamares/archinstall} para Arch, se implement\'o un instalador semigr\'afico propio, \texttt{archforge-install.sh}, que particiona el disco, instala el sistema base junto con el stack web y el Window Manager, configura el cargador de arranque y deja los servicios habilitados para que persistan tras el reinicio.
+
 
 \end{document}

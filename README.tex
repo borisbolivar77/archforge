@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\definecolor{codebg}{HTML}{F3F4F6}
+\definecolor{forgecyan}{HTML}{06B6D4}
+\lstset{backgroundcolor=\color{codebg},basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,language=bash}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=forgecyan}
+
+\title{\textbf{ArchForge}\\\large README: construcción, instalación y verificación}
+\author{Boris Bolivar Chambi\\\small Sistemas Operativos --- Ing. Efrain Colque Calizaya}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Descripción}
+ArchForge es una distribución Linux no independiente, basada en Arch Linux y construida con \texttt{archiso}. Entrega una imagen ISO híbrida (modo Live e instalable) con un Window Manager en mosaico (sin entorno de escritorio completo), un stack de desarrollo web ya configurado y un blog local generado con Hugo. Se construyen dos variantes: \textbf{i3} (X11) y \textbf{Hyprland} (Wayland). El documento de diseño conceptual está en \texttt{diseno.tex}.
+
+\section{Requisitos}
+\begin{itemize}[leftmargin=*]
+  \item Anfitrión con VirtualBox (también compatible con VMware o QEMU/KVM).
+  \item Una máquina virtual de construcción con Arch Linux instalado: al menos \textbf{4~GB de RAM}, \textbf{2 CPU} y \textbf{40~GB de disco libre}.
+  \item Conexión a internet (la construcción y el instalador descargan paquetes).
+\end{itemize}
+En la máquina de construcción:
+\begin{lstlisting}
+sudo pacman -S --needed archiso git base-devel hugo
+git clone https://github.com/borisbolivar77/archforge.git
+cd archforge
+\end{lstlisting}
+
+\section{Estructura del repositorio}
+\begin{tabular}{@{}p{5.2cm}p{9.5cm}@{}}
+\toprule
+\textbf{Ruta} & \textbf{Contenido}\\
+\midrule
+\texttt{build.sh} & Genera la ISO (\texttt{./build.sh i3} o \texttt{./build.sh hyprland})\\
+\texttt{dev-setup.sh} & Instalación modular del entorno por grupos y Window Manager\\
+\texttt{scripts/prepare-profile.sh} & Prepara el perfil de \texttt{archiso}: paquetes, dotfiles y arranque\\
+\texttt{scripts/archforge-firstboot.sh} & Configura e inicia Apache, PHP y las bases de datos\\
+\texttt{scripts/archforge-install.sh} & Instalador a disco, semigráfico\\
+\texttt{scripts/blog-local.sh} & Publica el blog en \texttt{http://localhost/blog/}\\
+\texttt{dotfiles/} & Configuración de i3 y de Hyprland\\
+\texttt{archiso-profile/} & Perfiles de \texttt{archiso} por variante\\
+\texttt{blog-hugo/} & Fuente del blog (Hugo)\\
+\texttt{assets/} & Logotipo en SVG y arte ASCII\\
+\bottomrule
+\end{tabular}
+
+\section{Construcción de las imágenes ISO}
+\begin{lstlisting}
+./build.sh i3
+./build.sh hyprland
+\end{lstlisting}
+Cada comando tarda entre 20 y 40 minutos y deja la ISO en \texttt{\textasciitilde/archforge-out/}. El directorio de trabajo se crea en \texttt{\textasciitilde/archforge-work/}, en disco: en Arch, \texttt{/tmp} está en memoria RAM y no alcanzaría. No se ejecutan las dos construcciones a la vez.
+
+\section{Prueba de la imagen Live en VirtualBox}
+Crear una máquina virtual con esta configuración:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Tipo / versión & Linux / Arch Linux (64-bit)\\
+Memoria & 4096~MB o más (la Live se carga en RAM)\\
+Procesadores & 2\\
+Pantalla & VMSVGA, 128~MB, aceleración 3D \textbf{desactivada}\\
+Placa base & \textbf{EFI desactivado} (modo BIOS)\\
+Almacenamiento & ISO en la unidad óptica; disco virtual de \textbf{20~GB} para la instalación\\
+\bottomrule
+\end{tabular}
+\end{center}
+Al arrancar, la Live inicia sesión como \texttt{root} y abre el Window Manager automáticamente. El servicio \texttt{archforge-firstboot} levanta el stack web durante el primer minuto.
+
+\subsection*{Atajos de teclado (Super = tecla Windows)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\texttt{Super + Enter} & Terminal\\
+\texttt{Super + D} & Lanzador de aplicaciones\\
+\texttt{Super + A} & Agente de IA (OpenCode)\\
+\texttt{Super + Q} & Cerrar ventana\\
+\texttt{Super + Shift + E} & Salir del Window Manager\\
+\bottomrule
+\end{tabular}
+
+\section{Instalación a disco}
+Desde la terminal de la Live:
+\begin{lstlisting}
+archforge-install.sh
+\end{lstlisting}
+El instalador pide: disco de destino (por ejemplo \texttt{/dev/sda}) y su confirmación, nombre del equipo, usuario y contraseña. Después particiona el disco, instala el sistema base, el stack web y el Window Manager, configura GRUB (BIOS o UEFI, según el modo de arranque) y habilita los servicios. Al finalizar:
+\begin{lstlisting}
+poweroff
+\end{lstlisting}
+Se retira la ISO de la unidad óptica y se arranca desde el disco. Al iniciar sesión en la primera consola, el Window Manager se abre solo.
+
+\textbf{Aviso:} el instalador \textbf{borra todo el disco elegido}.
+
+\section{Verificación}
+Tanto en la Live como en el sistema instalado, y también después de reiniciar:
+\begin{lstlisting}
+systemctl is-active httpd mariadb postgresql sshd vsftpd docker
+curl -sI http://localhost/blog/ | head -1
+curl -sI http://localhost/phpmyadmin/ | head -1
+php -v | head -1
+\end{lstlisting}
+Resultado esperado: seis líneas \texttt{active} y dos respuestas \texttt{HTTP/1.1 200 OK}. El servicio de arranque puede tardar unos treinta segundos en iniciar las bases de datos.
+
+\section{Script modular dev-setup.sh}
+Sobre un Arch Linux ya instalado:
+\begin{lstlisting}
+./dev-setup.sh --group web        # Apache, PHP, MariaDB, PostgreSQL, phpMyAdmin, Node.js, Composer, Hugo
+./dev-setup.sh --group services   # Git, OpenSSH, vsftpd, Docker
+./dev-setup.sh --group editors    # Vim, Neovim, editor, herramientas TUI y OpenCode
+./dev-setup.sh --group full       # todo lo anterior
+./dev-setup.sh --wm i3            # configura i3
+./dev-setup.sh --wm hyprland      # configura Hyprland
+\end{lstlisting}
+El script detecta el gestor de paquetes (\texttt{pacman} en Arch) y es idempotente: puede ejecutarse varias veces.
+
+\section{Blog dual con Hugo}
+\subsection*{Blog local}
+\begin{lstlisting}
+./scripts/blog-local.sh
+\end{lstlisting}
+Disponible en \url{http://localhost/blog/}. En las ISOs ya viene publicado.
+
+\subsection*{Blog público}
+Se despliega en Netlify desde este repositorio (el archivo \texttt{netlify.toml} indica cómo compilarlo). Dirección actual: \url{https://archforge-bolivar.netlify.app}.
+
+\textbf{Dominio \texttt{.io}:} COMPLETAR (dominio registrado y dirección final).
+
+\section{Credenciales de demostración}
+Para la evaluación, el stack incluye un usuario de MariaDB con usuario \texttt{archforge} y contraseña \texttt{archforge}, con permisos totales, usado para entrar a phpMyAdmin. Es solo para demostración: debe cambiarse en cualquier uso real.
+
+\section{Solución de problemas}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{La máquina virtual se cierra al abrir la terminal gráfica:} desactivar la aceleración 3D en VirtualBox.
+  \item \textbf{«Could not read from the boot medium» tras instalar:} la máquina virtual tiene EFI activado pero la instalación se hizo en BIOS (o al revés). Hacer coincidir ambas.
+  \item \textbf{Error de \texttt{startx} («Only console users»):} se está ejecutando dentro de otro entorno gráfico o por SSH. Debe lanzarse desde una consola real, por ejemplo con \texttt{sudo chvt 3}.
+  \item \textbf{Contraseña rechazada tras instalar:} la Live usa teclado inglés y el sistema instalado, latinoamericano. Usar una contraseña sin símbolos o reponerla desde la Live con \texttt{arch-chroot}.
+  \item \textbf{Error «target not found» al construir:} un paquete cambió de nombre en los repositorios; eliminarlo de \texttt{scripts/prepare-profile.sh}.
+\end{itemize}
+
+\section{Estado de la entrega}
+\begin{tabular}{@{}p{5cm}p{9.5cm}@{}}
+\toprule
+\textbf{Componente} & \textbf{Estado}\\
+\midrule
+ISO Live i3 (X11) & Arranca, incluye el stack web y el blog local\\
+Instalador y persistencia (i3) & Probado: Live, instalación, reinicio, servicios activos\\
+ISO Live Hyprland (Wayland) & COMPLETAR (indicar si arranca; adjuntar registros si falla)\\
+Blog público en \texttt{.io} & COMPLETAR\\
+\bottomrule
+\end{tabular}
+
+\end{document}

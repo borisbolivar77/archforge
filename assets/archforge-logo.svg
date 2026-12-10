@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ArchForge">
+  <rect width="256" height="256" rx="40" fill="#111827"/>
+  <!-- Arco: letra A estilizada -->
+  <path d="M128 30 L208 150 H176 L128 78 L80 150 H48 Z" fill="#06B6D4"/>
+  <!-- Yunque -->
+  <path d="M60 176 H196 C196 190 186 196 172 196 H152 V212 H168 V224 H88 V212 H104 V196 H84 C70 196 60 190 60 176 Z" fill="#F59E0B"/>
+  <!-- Chispas -->
+  <path d="M218 132 L234 116 M222 152 L240 148 M200 118 L206 98" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg>
