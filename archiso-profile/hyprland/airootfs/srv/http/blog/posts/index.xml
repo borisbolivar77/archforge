@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Posts on ArchForge</title>
+		<link>http://localhost/blog/posts/</link>
+		<description>Recent content in Posts on ArchForge</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost/blog/posts/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ArchForge: primer avance</title>
+				<link>http://localhost/blog/posts/primer-avance/</link>
+				<pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost/blog/posts/primer-avance/</guid>
+				<description>&lt;p&gt;ArchForge es una distribución basada en Arch Linux para desarrollo web.&lt;/p&gt;&#xA;&lt;h2 id=&#34;probado-hasta-ahora&#34;&gt;Probado hasta ahora&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Apache con PHP 8.5 y phpMyAdmin&lt;/li&gt;&#xA;&lt;li&gt;MariaDB y PostgreSQL&lt;/li&gt;&#xA;&lt;li&gt;SSH, FTP y Docker&lt;/li&gt;&#xA;&lt;li&gt;i3 (X11) con terminal y OpenCode por atajo de teclado&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;un-problema-encontrado&#34;&gt;Un problema encontrado&lt;/h2&gt;&#xA;&lt;p&gt;En VirtualBox, la máquina virtual se cerraba al abrir la terminal en i3.&#xA;Desactivar la aceleración 3D lo solucionó.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

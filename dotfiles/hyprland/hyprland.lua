@@ -1,6 +1,6 @@
 -- ArchForge: Hyprland (formato Lua)
 local mod = "SUPER"
-local terminal = "kitty"
+local terminal = "foot"
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
@@ -27,7 +27,7 @@ end)
 -- Programas
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("wofi --show drun"))
-hl.bind(mod .. " + A", hl.dsp.exec_cmd(terminal .. " -e opencode"))
+hl.bind(mod .. " + A", hl.dsp.exec_cmd(terminal .. " opencode"))
 
 -- Ventanas
 hl.bind(mod .. " + Q", hl.dsp.window.close())

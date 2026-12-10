@@ -12,7 +12,7 @@ sed -i "s/^iso_name=.*/iso_name=\"archforge-$WM\"/; s/^iso_label=.*/iso_label=\"
 
 sed -i '/^virtualbox-guest-utils-nox$/d' "$P/packages.x86_64"
 if [ "$WM" = "hyprland" ]; then
-    WMPKGS="hyprland waybar wofi swaybg wl-clipboard xdg-desktop-portal-hyprland xorg-xwayland"
+    WMPKGS="hyprland waybar wofi swaybg wl-clipboard xdg-desktop-portal-hyprland xorg-xwayland foot"
 else
     WMPKGS="xorg-server xorg-xinit i3-wm i3status i3lock rofi feh picom xclip"
 fi

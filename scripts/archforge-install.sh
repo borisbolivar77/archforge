@@ -41,7 +41,7 @@ COMMON="base linux linux-firmware grub sudo networkmanager vim neovim git btop l
  apache php php-apache php-gd php-pgsql php-sqlite mariadb postgresql phpmyadmin nodejs npm pnpm composer hugo \
  docker docker-compose openssh vsftpd virtualbox-guest-utils polkit-gnome ttf-jetbrains-mono-nerd kitty"
 if [ "$WM" = "hyprland" ]; then
-    WMPKGS="hyprland waybar wofi swaybg wl-clipboard xdg-desktop-portal-hyprland xorg-xwayland"
+    WMPKGS="hyprland waybar wofi swaybg wl-clipboard xdg-desktop-portal-hyprland xorg-xwayland foot"
 else
     WMPKGS="xorg-server xorg-xinit i3-wm i3status i3lock rofi feh picom xclip"
 fi
